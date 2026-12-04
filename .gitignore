@@ -1,0 +1,20 @@
+# Dependencias
+node_modules/
+
+# Build do Next.js
+.next/
+out/
+*.tsbuildinfo
+
+# Variaveis de ambiente (segredos) - mantem apenas o .env.example
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function Home() { return <main className="page-shell hero"><p className="eyebrow">Sistema de Avaliação Atitudinal</p><h1>Marco 1: domínio em movimento.</h1><p className="lede">Modelo, dados fictícios e interface conectados em uma única cadeia de produção.</p><Link className="primary-link" href="/lab/students">Abrir laboratório de estudantes <span aria-hidden="true">→</span></Link></main>; }

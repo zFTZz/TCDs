@@ -1,0 +1,10 @@
+classDiagram
+  class Student { +UUID id; +string name; +string registration; +StudentStatus status; +Instant createdAt; +Instant updatedAt }
+  class Classroom { +UUID id; +string name; +int schoolYear; +Instant createdAt; +Instant updatedAt }
+  class Teacher { +UUID id; +string name; +string email; +Instant createdAt; +Instant updatedAt }
+  class AttitudeCategory { +UUID id; +string name; +string description; +Instant createdAt; +Instant updatedAt }
+  class AttitudinalEvaluation { +UUID id; +AttitudeScore score; +Instant observedAt; +string observation; +Instant createdAt; +Instant updatedAt }
+  Classroom "1" --> "0..*" Student : contains
+  Student "1" --> "0..*" AttitudinalEvaluation : receives
+  Teacher "1" --> "0..*" AttitudinalEvaluation : performs
+  AttitudeCategory "1" --> "0..*" AttitudinalEvaluation : classifies

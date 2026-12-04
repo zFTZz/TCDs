@@ -1,0 +1,46 @@
+erDiagram
+  CLASSROOM ||--o{ STUDENT : contains
+  STUDENT ||--o{ ATTITUDINAL_EVALUATION : receives
+  TEACHER ||--o{ ATTITUDINAL_EVALUATION : performs
+  ATTITUDE_CATEGORY ||--o{ ATTITUDINAL_EVALUATION : classifies
+  CLASSROOM {
+    UUID id PK
+    VARCHAR name
+    INTEGER school_year
+    TIMESTAMPTZ created_at
+    TIMESTAMPTZ updated_at
+  }
+  STUDENT {
+    UUID id PK
+    UUID classroom_id FK
+    VARCHAR name
+    VARCHAR registration UK
+    VARCHAR status
+    TIMESTAMPTZ created_at
+    TIMESTAMPTZ updated_at
+  }
+  TEACHER {
+    UUID id PK
+    VARCHAR name
+    VARCHAR email UK
+    TIMESTAMPTZ created_at
+    TIMESTAMPTZ updated_at
+  }
+  ATTITUDE_CATEGORY {
+    UUID id PK
+    VARCHAR name UK
+    TEXT description
+    TIMESTAMPTZ created_at
+    TIMESTAMPTZ updated_at
+  }
+  ATTITUDINAL_EVALUATION {
+    UUID id PK
+    UUID student_id FK
+    UUID teacher_id FK
+    UUID category_id FK
+    INTEGER score
+    TIMESTAMPTZ observed_at
+    TEXT observation
+    TIMESTAMPTZ created_at
+    TIMESTAMPTZ updated_at
+  }
