@@ -19,7 +19,7 @@ export default async function StudentDetailPage({ params }: { params: Promise<{ 
   ];
 
   return (
-    <article className="rounded-card border border-line bg-panel p-6 sm:p-8">
+    <article className="rounded-card border border-line bg-panel p-card sm:p-gutter-lg">
       <p className="text-eyebrow font-bold uppercase tracking-widest text-accent">Registro estudantil</p>
       <h2 className="mt-2 border-b border-line pb-6 text-3xl font-bold tracking-tight sm:text-4xl">{student.name}</h2>
       <dl className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

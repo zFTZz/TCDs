@@ -48,6 +48,15 @@
   --text-eyebrow: 0.6875rem;
   --radius-control: 0.375rem;
   --radius-card: 0.5rem;
+
+  /* Espaçamento semântico: os utilitários (px-gutter, py-section…) leem estes tokens. */
+  --spacing-gutter: 1rem;
+  --spacing-gutter-md: 1.5rem;
+  --spacing-gutter-lg: 2rem;
+  --spacing-section: 2.5rem;
+  --spacing-section-md: 3.5rem;
+  --spacing-section-lg: 5rem;
+  --spacing-card: 1.5rem;
 }
 
 @layer base {

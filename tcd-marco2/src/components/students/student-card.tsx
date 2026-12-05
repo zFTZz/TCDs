@@ -9,7 +9,7 @@ export function StudentCard({ student }: StudentCardProps) {
   return (
     <Link
       href={`/students/${student.id}`}
-      className="flex h-full flex-col gap-4 rounded-card border border-line bg-panel p-6 transition hover:-translate-y-1 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+      className="flex h-full flex-col gap-4 rounded-card border border-line bg-panel p-card transition hover:-translate-y-1 hover:border-accent motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
       <div className="flex items-start justify-between gap-4">
         <h2 className="text-xl font-bold tracking-tight">{student.name}</h2>

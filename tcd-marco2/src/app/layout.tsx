@@ -14,12 +14,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <ThemeProvider>
           <header className="border-b border-line">
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-gutter py-gutter sm:px-gutter-md lg:px-gutter-lg">
               <Link href="/students" className="rounded-control text-sm font-bold uppercase tracking-widest text-accent">Avaliação Atitudinal</Link>
               <ThemeToggle />
             </div>
           </header>
-          <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-20">{children}</main>
+          <main className="mx-auto max-w-6xl px-gutter py-section sm:px-gutter-md sm:py-section-md lg:px-gutter-lg lg:py-section-lg">{children}</main>
         </ThemeProvider>
       </body>
     </html>

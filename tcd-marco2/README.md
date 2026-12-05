@@ -73,6 +73,7 @@ Scripts úteis: `npm run build` (build de produção), `npm run typecheck` e `np
 - `supabase/seeds/seed.sql`: 3 turmas e 15 estudantes fictícios (os 3 status representados).
 - `docs/screenshot-listagem.png`: captura da listagem em produção.
 - `public/uml.png` e `public/der.png`: diagramas do Marco 1 (fontes em `uml.mmd` e `der.mmd`).
+- `plan.md`: plano de execução do marco (ordem dos capítulos, estrutura e verificação).
 
 ## Decisões de modelagem
 
@@ -89,6 +90,7 @@ Scripts úteis: `npm run build` (build de produção), `npm run typecheck` e `np
 ## Decisões de design
 
 - **Paleta:** mantém o estilo "editorial técnico" do Marco 1 (azul-marinho, ciano como sinal de estado, âmbar e vermelho para status), agora em tokens semânticos (`bg`, `panel`, `ink`, `muted`, `line`, `accent`, `warn`, `danger`). O JSX não usa cores literais nem espaçamentos arbitrários.
+- **Espaçamento:** também tokenizado em `@theme` (`--spacing-gutter`, `--spacing-section`, `--spacing-card`), consumido por utilitários como `px-gutter`, `py-section` e `p-card`. A escala padrão do Tailwind continua valendo para os demais ajustes.
 - **Tema:** claro e escuro, alternável via `data-theme` no `<html>`. A escolha fica no `localStorage`; sem escolha salva, segue a preferência do sistema. O script anti-FOUC aplica o tema antes da primeira pintura. As cores do tema claro foram ajustadas para contraste AA.
 - **Acessibilidade:** todo elemento interativo tem `focus-visible` com contorno na cor de destaque; estados de carregamento e erro usam `role="status"` e `role="alert"`; animações respeitam `prefers-reduced-motion`.
 - **Breakpoints:** 1 coluna no mobile (375 px), 2 a partir de `sm` (640 px) e 3 a partir de `lg` (1024 px); espaçamentos laterais crescem em `sm` e `lg`. Verificado em 375, 768 e 1280 px sem rolagem horizontal.
