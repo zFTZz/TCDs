@@ -57,8 +57,8 @@ O projeto Supabase remoto usado em produção é o `tcd-marco2` (ref `unxrtqloyk
 - `src/app/not-found.tsx`: página 404 personalizada.
 - `src/app/globals.css`: Tailwind 4 e design tokens (`@theme inline`), temas claro e escuro.
 - `src/app/students/layout.tsx`: cabeçalho comum à listagem e ao detalhe.
-- `src/app/students/page.tsx`: listagem (Server Component assíncrono).
-- `src/app/students/loading.tsx`: esqueleto exibido enquanto o Supabase responde.
+- `src/app/students/(list)/page.tsx`: listagem (Server Component assíncrono).
+- `src/app/students/(list)/loading.tsx`: esqueleto exibido enquanto o Supabase responde. Fica no route group `(list)` para não envolver o detalhe em streaming — assim `notFound()` no detalhe responde HTTP 404 de verdade.
 - `src/app/students/error.tsx`: error boundary (Client Component) com botão de nova tentativa.
 - `src/app/students/[studentId]/layout.tsx`: botão de voltar para a listagem.
 - `src/app/students/[studentId]/page.tsx`: detalhe do estudante em `<dl>` (Server Component).
@@ -73,7 +73,8 @@ O projeto Supabase remoto usado em produção é o `tcd-marco2` (ref `unxrtqloyk
 - `src/types/domain.ts`: tipos de domínio (fonte da verdade da aplicação).
 - `src/types/database.types.ts`: tipos do schema no formato gerado pelo `supabase gen types`.
 - `supabase/config.jsonc`: configuração do projeto local, gerada pelo `supabase init` da CLI 3.x (formato que substitui o `config.toml` das versões anteriores); o seed é lido de `supabase/seeds/`.
-- `supabase/migrations/20261201172821_initial_schema.sql`: migração inicial com `pgcrypto`.
+- `supabase/migrations/20261201172821_initial_schema.sql`: migração inicial com `pgcrypto`, CHECKs, `UNIQUE` e índices.
+- `supabase/migrations/20261206120000_restrict_public_grants.sql`: revoga os privilégios de escrita que o Supabase concede por padrão a `anon`/`authenticated` e mantém apenas `SELECT`.
 - `supabase/seeds/seed.sql`: 3 turmas e 15 estudantes fictícios (os 3 status representados).
 - `docs/screenshot-listagem.png`: captura da listagem em produção.
 - `public/uml.png` e `public/der.png`: diagramas do Marco 1 (fontes em `uml.mmd` e `der.mmd`).
@@ -88,7 +89,7 @@ O projeto Supabase remoto usado em produção é o `tcd-marco2` (ref `unxrtqloyk
 - **`name` com CHECK de comprimento (3 a 120):** impede nomes vazios ou absurdos.
 - **`created_at`/`updated_at TIMESTAMPTZ`:** instantes com fuso, convertidos para ISO 8601 na camada de dados.
 - **Índices** em `students.classroom_id` (junção com turmas) e `students.name` (ordenação da listagem).
-- **Sem RLS ainda:** o marco é somente leitura e os dados são fictícios; a leitura pública usa a chave publishable (`GRANT SELECT` para `anon`). As políticas virão no Capítulo 11, junto com a autenticação.
+- **Sem RLS ainda:** o marco é somente leitura e os dados são fictícios; a leitura pública usa a chave publishable. Como o Supabase concede ALL por padrão em tabelas do schema `public`, a migração `20261206120000_restrict_public_grants.sql` revoga `INSERT`/`UPDATE`/`DELETE`/`TRUNCATE` de `anon` e `authenticated` e deixa apenas `SELECT`. As políticas de RLS virão no Capítulo 11, junto com a autenticação.
 - **Camada de dados:** converte as linhas (snake_case) para o tipo `Student` (camelCase), lança erro quando a consulta falha (aciona o `error.tsx`) e devolve `null` para IDs inexistentes ou mal formados (aciona o 404).
 
 ## Decisões de design
