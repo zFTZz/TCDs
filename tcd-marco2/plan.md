@@ -12,7 +12,7 @@ O trabalho segue a ordem dos capítulos 6, 8 e 9, para que cada falha tenha um l
 2. **Banco (Cap. 8):** Supabase local via CLI, migração com `pgcrypto`, CHECKs, `UNIQUE` na matrícula e índices; seed com 15 estudantes cobrindo os três status.
 3. **Dados reais (Cap. 9):** clientes browser e server, tipos gerados do schema, camada de dados trocada sem mudar as assinaturas e páginas convertidas em Server Components assíncronos.
 4. **Estilo (Cap. 5):** tokens, `cn()`, variantes CVA, tema claro/escuro com anti-FOUC e layout responsivo.
-5. **Entrega:** build de produção, deploy na Netlify com as variáveis do Supabase remoto e README operacional.
+5. **Entrega:** build de produção, deploy na Vercel com as variáveis do Supabase remoto e README operacional.
 
 ## Estrutura
 

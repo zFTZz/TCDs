@@ -1,8 +1,8 @@
 # Marco 2 — Sistema de Avaliação Atitudinal
 
-Implementação dos artefatos de **Componentes, Banco e Visualização**. O protótipo do Marco 1 passa a ler dados reais de um PostgreSQL (Supabase), renderiza no servidor com Server Components e é publicado na Netlify. O escopo continua centrado no estudante e é **somente leitura**: listagem e detalhe de estudantes.
+Implementação dos artefatos de **Componentes, Banco e Visualização**. O protótipo do Marco 1 passa a ler dados reais de um PostgreSQL (Supabase), renderiza no servidor com Server Components e é publicado na Vercel. O escopo continua centrado no estudante e é **somente leitura**: listagem e detalhe de estudantes.
 
-**URL pública:** <https://tcd-marco2.netlify.app>
+**URL pública:** <https://tcd-marco2.vercel.app>
 
 ![Listagem de estudantes em produção](docs/screenshot-listagem.png)
 
@@ -15,13 +15,13 @@ Implementação dos artefatos de **Componentes, Banco e Visualização**. O prot
 
 ## Stack
 
-Node 24 · Next.js 16 (App Router) · React 19 · TypeScript 7 · Tailwind CSS 4 · Supabase (PostgreSQL, `@supabase/ssr`) · CVA · Netlify (hospedagem).
+Node 24 · Next.js 16 (App Router) · React 19 · TypeScript 7 · Tailwind CSS 4 · Supabase (PostgreSQL, `@supabase/ssr`) · CVA · Vercel (hospedagem).
 
 ## Pré-requisitos
 
 - Node.js 24 e npm.
 - Docker em execução (para o Supabase local).
-- Contas no [Supabase](https://supabase.com) e na [Netlify](https://www.netlify.com) (somente para o deploy).
+- Contas no [Supabase](https://supabase.com) e na [Vercel](https://vercel.com) (somente para o deploy).
 
 ## Executar localmente
 
@@ -39,12 +39,16 @@ Scripts úteis: `npm run build` (build de produção), `npm run typecheck` e `np
 
 ## Deploy
 
+O sistema está publicado na Vercel em <https://tcd-marco2.vercel.app>, lendo o projeto Supabase remoto (fora do ambiente local).
+
 1. **Banco remoto:** crie um projeto no Supabase e execute `npx supabase link --project-ref <ref>` e `npx supabase db push` (aplica as migrações). O seed **não** é aplicado pelo `db push`: copie o conteúdo de `supabase/seeds/seed.sql` e execute no SQL Editor do projeto remoto.
-2. **Netlify:** em **Add new project → Import an existing project**, escolha o repositório do GitHub. O Next.js é detectado automaticamente (build `npm run build`); as rotas dinâmicas rodam como funções do servidor.
-3. Em **Project configuration → Environment variables**, cadastre para todos os contextos (Production, Deploy Previews e Local development):
+2. **Vercel:** importe o repositório do GitHub em **Add New → Project** (ou rode `npx vercel link` e `npx vercel deploy --prod`). O Next.js é detectado automaticamente (build `npm run build`).
+3. Em **Settings → Environment Variables**, cadastre para Production, Preview e Development:
    - `NEXT_PUBLIC_SUPABASE_URL` — URL do projeto remoto (Supabase → Settings → API).
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — chave publishable do projeto remoto.
 4. Faça o deploy e teste a listagem, o detalhe e o botão de voltar na URL pública. Com o repositório conectado, cada push na `main` gera um novo deploy e cada pull request gera um deploy preview.
+
+O projeto Supabase remoto usado em produção é o `tcd-marco2` (ref `unxrtqloyknneisbhkim`, região `us-west-2`); as chaves ficam apenas nas variáveis de ambiente da Vercel e no `.env.local` (não versionado).
 
 ## Estrutura de arquivos
 

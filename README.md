@@ -17,7 +17,7 @@ até a aplicação publicada lendo um banco PostgreSQL real.
 
 ### Marco 2 em produção
 
-<https://tcd-marco2.netlify.app>
+<https://tcd-marco2.vercel.app>
 
 ![Listagem de estudantes em produção](tcd-marco2/docs/screenshot-listagem.png)
 
@@ -32,7 +32,7 @@ até a aplicação publicada lendo um banco PostgreSQL real.
 
 - **Front-end:** Next.js (App Router), React, TypeScript, Tailwind CSS 4, CVA
 - **Banco de dados:** PostgreSQL via Supabase (`@supabase/ssr`)
-- **Deploy:** Netlify
+- **Deploy:** Vercel
 - **Modelagem:** Mermaid (UML e DER)
 
 ## Como executar
