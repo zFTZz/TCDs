@@ -14,6 +14,9 @@ out/
 # Vercel
 .vercel/
 
+# Pacotes compactados (entregas locais, fora do controle de versao)
+*.zip
+
 # Sistema / editor
 .DS_Store
 Thumbs.db
