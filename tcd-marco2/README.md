@@ -79,6 +79,7 @@ O projeto Supabase remoto usado em produção é o `tcd-marco2` (ref `unxrtqloyk
 - `docs/screenshot-listagem.png`: captura da listagem em produção.
 - `public/uml.png` e `public/der.png`: diagramas do Marco 1 (fontes em `uml.mmd` e `der.mmd`).
 - `plan.md`: plano de execução do marco (ordem dos capítulos, estrutura e verificação).
+- `documentation/README.md`: comentários de pesquisa, dificuldades e soluções, e os elementos-chave da implementação.
 
 ## Decisões de modelagem
 
